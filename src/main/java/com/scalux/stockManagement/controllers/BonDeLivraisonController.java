@@ -4,6 +4,8 @@ import com.scalux.stockManagement.dtos.BLDeliverDTO;
 import com.scalux.stockManagement.dtos.BonDeLivraisonDTO;
 import com.scalux.stockManagement.dtos.CreateBRDTO;
 import com.scalux.stockManagement.services.IBonDeLivraisonService;
+import com.scalux.stockManagement.services.IMPL.BcReferenceGeneratorService;
+import com.scalux.stockManagement.services.IMPL.BlReferenceGeneratorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +18,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BonDeLivraisonController {
     private final IBonDeLivraisonService blService;
+    private final BlReferenceGeneratorService referenceGenerator;
 
     @PostMapping(path = "/{id}")
     public ResponseEntity<BonDeLivraisonDTO> addBl(@RequestBody CreateBRDTO createBRDTO, @PathVariable Long id){
@@ -47,4 +50,8 @@ public class BonDeLivraisonController {
         blService.delete(id);
     }
 
+    @GetMapping("/preview/{ref}")
+    public String previewReference(@PathVariable String ref) {
+        return referenceGenerator.previewReference(ref);
+    }
 }

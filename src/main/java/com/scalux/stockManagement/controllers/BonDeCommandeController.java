@@ -2,6 +2,7 @@ package com.scalux.stockManagement.controllers;
 
 import com.scalux.stockManagement.dtos.BonDeCommandeDTO;
 import com.scalux.stockManagement.services.IBonDeCommandeService;
+import com.scalux.stockManagement.services.IMPL.BcReferenceGeneratorService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +17,7 @@ import java.util.List;
 public class BonDeCommandeController {
 
     private final IBonDeCommandeService bcService;
+    private final BcReferenceGeneratorService referenceGenerator;
 
     @PostMapping
     public ResponseEntity<BonDeCommandeDTO> add(@RequestBody @Valid BonDeCommandeDTO dto) {
@@ -40,6 +42,11 @@ public class BonDeCommandeController {
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         bcService.delete(id);
+    }
+
+    @GetMapping("/preview")
+    public String previewReference() {
+        return referenceGenerator.previewReference();
     }
 
 //    @PutMapping("/{id}/validate")

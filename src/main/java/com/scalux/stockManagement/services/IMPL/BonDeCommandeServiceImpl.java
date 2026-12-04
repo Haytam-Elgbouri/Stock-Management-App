@@ -33,11 +33,14 @@ public class BonDeCommandeServiceImpl implements IBonDeCommandeService {
     private final StockMapper stockMapper;
     private final ArticleMapper articleMapper;
     private final PartnerRepository partnerRepository;
+    private final BcReferenceGeneratorService referenceGenerator;
+
 
     @Override
     public BonDeCommandeDTO addBC(BonDeCommandeDTO dto) {
         BonDeCommande bc = new BonDeCommande();
-        bc.setReference(dto.getReference());
+//        bc.setReference(dto.getReference());
+        bc.setReference(referenceGenerator.generateReference());
         bc.setDate(LocalDate.now());
         bc.setSupplierReference(dto.getSupplierReference());
 

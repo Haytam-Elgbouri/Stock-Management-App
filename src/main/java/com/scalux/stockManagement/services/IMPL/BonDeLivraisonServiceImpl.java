@@ -29,6 +29,7 @@ public class BonDeLivraisonServiceImpl implements IBonDeLivraisonService {
     private final BonDeLivraisonMapper blMapper;
     private final ArticleMapper articleMapper;
     private final ColorMapper colorMapper;
+    private final BlReferenceGeneratorService referenceGenerator;
 
 
     @Override
@@ -45,7 +46,9 @@ public class BonDeLivraisonServiceImpl implements IBonDeLivraisonService {
         bl.setBcClient(bcc);
         LocalDate localDate = LocalDate.now();
         bl.setDate(localDate);
-        bl.setReference(createBRDTO.getReference());
+//        bl.setReference(createBRDTO.getReference());
+        bl.setReference(referenceGenerator.generateReference(bcc.getReference()));
+
         List<BLLine> lines = new ArrayList<>();
         Long prixTotal = 0L;
         BonDeCommandeClientDTO bccDto = bccMapper.toDto(bcc);
